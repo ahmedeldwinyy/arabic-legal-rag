@@ -1,29 +1,22 @@
+"""Answer generation through Groq's OpenAI-compatible endpoint.
+
+The client is created on first use, not at import, so the parts of the pipeline
+that never call the model (retrieval, ablation, abstention) run without an API
+key.
+"""
+
 import os
+
 from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
 
-client = OpenAI(
-    api_key=os.getenv("GROQ_API_KEY"),
-    base_url="https://api.groq.com/openai/v1"
-)
-
 MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
+_client = None
 
-def generate_answer(question, retrieved_chunks):
-    context = "\n\n".join(
-        f"[{item['chunk_id']}]\n{item['text']}"
-        for item in retrieved_chunks
-    )
-
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=[
-            {
-                "role": "system",
-                "content": """
+SYSTEM_PROMPT = """
 أنت مساعد قانوني متخصص في القانون المصري.
 
 قواعد إلزامية:
@@ -38,13 +31,34 @@ def generate_answer(question, retrieved_chunks):
 
 أجب بإيجاز ودقة.
 """
-            },
+
+
+def get_client():
+    global _client
+    if _client is None:
+        _client = OpenAI(
+            api_key=os.getenv("GROQ_API_KEY"),
+            base_url="https://api.groq.com/openai/v1",
+        )
+    return _client
+
+
+def generate_answer(question, retrieved_chunks):
+    context = "\n\n".join(
+        f"[{item['chunk_id']}]\n{item['text']}"
+        for item in retrieved_chunks
+    )
+
+    response = get_client().chat.completions.create(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
             {
                 "role": "user",
                 "content": f"السؤال: {question}\n\nالنصوص القانونية:\n{context}"
-            }
+            },
         ],
-        temperature=0.1
+        temperature=0.1,
     )
 
     return response.choices[0].message.content

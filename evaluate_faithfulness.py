@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 from hybrid_search import hybrid_search
-from llm import MODEL, client, generate_answer
+from llm import MODEL, generate_answer, get_client
 
 JUDGE_MODEL = os.getenv("GROQ_JUDGE_MODEL", "").strip()
 
@@ -48,7 +48,7 @@ REASON: سبب مختصر باللغة العربية.
 
 
 def judge(question, context, answer):
-    response = client.chat.completions.create(
+    response = get_client().chat.completions.create(
         model=JUDGE_MODEL,
         temperature=0,
         messages=[
