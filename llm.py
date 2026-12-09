@@ -9,7 +9,7 @@ client = OpenAI(
     base_url="https://api.groq.com/openai/v1"
 )
 
-MODEL = "openai/gpt-oss-20b"
+MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 
 def generate_answer(question, retrieved_chunks):

@@ -1,25 +1,35 @@
+"""Faithfulness, judged by a model that did not write the answers.
+
+The original harness imported ``client`` and ``MODEL`` from llm.py, so the
+generator graded its own output, on three questions. This version:
+
+  * runs every question in the tuning and held-out sets (50 items),
+  * requires GROQ_JUDGE_MODEL to be set and to differ from GROQ_MODEL,
+  * saves the judge's verdict and reason for each item.
+
+It needs a Groq API key. Without one it stops and says so rather than reporting
+a number it did not measure.
+
+Writes evaluation_results/faithfulness.json.
+"""
+
 import json
+import os
+import sys
 from pathlib import Path
 
 from hybrid_search import hybrid_search
-from llm import generate_answer, client, MODEL
+from llm import MODEL, client, generate_answer
 
+JUDGE_MODEL = os.getenv("GROQ_JUDGE_MODEL", "").strip()
 
-tests = [
-    "ما المقصود بالمكلف وفقًا للمادة الأولى؟",
-    "من هو الشخص المرتبط وفقًا لقانون ضريبة القيمة المضافة؟",
-    "هل البيض المبستر معفى من ضريبة القيمة المضافة؟",
+QUESTION_FILES = [
+    "evaluation.json",
+    "evaluation_extra.json",
+    "evaluation_heldout.json",
 ]
 
-
-def evaluate(question, context, answer):
-    response = client.chat.completions.create(
-        model=MODEL,
-        temperature=0,
-        messages=[
-            {
-                "role": "system",
-                "content": """
+JUDGE_PROMPT = """
 أنت مقيّم لمدى التزام إجابات نظام RAG بالمصادر القانونية.
 
 قارن الإجابة بالنصوص المقدمة فقط.
@@ -35,89 +45,99 @@ def evaluate(question, context, answer):
 VERDICT: PASS أو FAIL
 REASON: سبب مختصر باللغة العربية.
 """
-            },
+
+
+def judge(question, context, answer):
+    response = client.chat.completions.create(
+        model=JUDGE_MODEL,
+        temperature=0,
+        messages=[
+            {"role": "system", "content": JUDGE_PROMPT},
             {
                 "role": "user",
-                "content": f"""
-السؤال:
-{question}
-
-النصوص المسترجعة:
-{context}
-
-إجابة النظام:
-{answer}
-"""
-            }
-        ]
+                "content": (
+                    f"السؤال:\n{question}\n\n"
+                    f"النصوص المسترجعة:\n{context}\n\n"
+                    f"إجابة النظام:\n{answer}\n"
+                ),
+            },
+        ],
     )
-
     return response.choices[0].message.content or ""
 
 
-results_data = []
+def load_questions():
+    questions = []
+    for filename in QUESTION_FILES:
+        with open(filename, encoding="utf-8") as f:
+            questions.extend(case["query"] for case in json.load(f))
+    return questions
 
-for i, question in enumerate(tests, 1):
-    print("\n" + "=" * 60)
-    print(f"TEST {i}: {question}")
 
-    results = hybrid_search(question, top_k=5)
-    chunks = [item for item, score in results]
+def main():
+    if not os.getenv("GROQ_API_KEY"):
+        print("GROQ_API_KEY is not set. Nothing measured.")
+        return 1
+    if not JUDGE_MODEL:
+        print("GROQ_JUDGE_MODEL is not set. The judge must be a different model "
+              "from the generator; set it in .env. Nothing measured.")
+        return 1
+    if JUDGE_MODEL == MODEL:
+        print(f"GROQ_JUDGE_MODEL is the generator ({MODEL}). "
+              "Set a different model; self-judged numbers are what this script "
+              "exists to replace. Nothing measured.")
+        return 1
 
-    sources = [item["chunk_id"] for item in chunks]
+    questions = load_questions()
+    results = []
 
-    context = "\n\n".join(
-        f"[{item['chunk_id']}]\n{item['text']}"
-        for item in chunks
-    )
+    for index, question in enumerate(questions, 1):
+        print(f"\n{'=' * 60}\nTEST {index}/{len(questions)}: {question}")
 
-    answer = generate_answer(question, chunks) or ""
+        chunks = [item for item, _ in hybrid_search(question, top_k=5)]
+        context = "\n\n".join(
+            f"[{item['chunk_id']}]\n{item['text']}" for item in chunks
+        )
+        answer = generate_answer(question, chunks) or ""
 
-    print("\nAnswer:\n")
-    print(answer)
+        if not answer.strip():
+            judgment = "VERDICT: FAIL\nREASON: الإجابة فارغة."
+        else:
+            judgment = judge(question, context, answer)
 
-    if not answer.strip():
-        judgment = "VERDICT: FAIL\nREASON: الإجابة فارغة."
-    else:
-        judgment = evaluate(question, context, answer)
+        verdict = "PASS" if "VERDICT: PASS" in judgment else "FAIL"
+        results.append(
+            {
+                "question": question,
+                "sources": [item["chunk_id"] for item in chunks],
+                "answer": answer,
+                "verdict": verdict,
+                "judge_response": judgment,
+            }
+        )
+        print(judgment)
 
-    verdict = "PASS" if "VERDICT: PASS" in judgment else "FAIL"
-
-    result = {
-        "question": question,
-        "sources": sources,
-        "answer": answer,
-        "verdict": verdict,
-        "judge_response": judgment,
+    passed = sum(1 for r in results if r["verdict"] == "PASS")
+    output = {
+        "generator_model": MODEL,
+        "judge_model": JUDGE_MODEL,
+        "total_tests": len(results),
+        "passed": passed,
+        "failed": len(results) - passed,
+        "faithfulness_rate": passed / len(results) if results else 0,
+        "results": results,
     }
 
-    results_data.append(result)
+    output_dir = Path("evaluation_results")
+    output_dir.mkdir(exist_ok=True)
+    with open(output_dir / "faithfulness.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print("\nFaithfulness Evaluation:\n")
-    print(judgment)
+    print(f"\nFaithfulness: {passed}/{len(results)} = {output['faithfulness_rate']:.2%}")
+    print(f"Generator: {MODEL} | Judge: {JUDGE_MODEL}")
+    print("Saved: evaluation_results/faithfulness.json")
+    return 0
 
 
-passed = sum(x["verdict"] == "PASS" for x in results_data)
-failed = len(results_data) - passed
-
-output_dir = Path("evaluation_results")
-output_dir.mkdir(exist_ok=True)
-
-output = {
-    "total_tests": len(results_data),
-    "passed": passed,
-    "failed": failed,
-    "faithfulness_rate": passed / len(results_data) if results_data else 0,
-    "results": results_data,
-}
-
-with open(output_dir / "faithfulness.json", "w", encoding="utf-8") as f:
-    json.dump(output, f, ensure_ascii=False, indent=2)
-
-print("\n" + "=" * 60)
-print("FAITHFULNESS SUMMARY")
-print("Total:", len(results_data))
-print("Passed:", passed)
-print("Failed:", failed)
-print(f"Faithfulness rate: {output['faithfulness_rate']:.2%}")
-print("\nSaved: evaluation_results/faithfulness.json")
+if __name__ == "__main__":
+    raise SystemExit(main())

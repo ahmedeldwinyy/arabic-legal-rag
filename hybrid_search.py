@@ -1,15 +1,44 @@
+"""Hybrid retrieval over the segmented VAT-law corpus.
+
+Two rankers (BM25 and multilingual-e5 in Qdrant) are fused with Reciprocal Rank
+Fusion. ``route_query`` is a separate, deliberate layer on top: it reads a few
+Arabic keywords in the question and either pins one definition chunk at rank 1
+or moves one appendix family to the front. It is not part of the retrieval
+model, and ``search(..., use_router=False)`` turns it off so its contribution
+can be measured instead of assumed.
+
+Paths resolve against the repository root, so the module works from any cwd.
+"""
+
 import json
 import pickle
 import re
 from pathlib import Path
+
 from qdrant_client import QdrantClient
 from sentence_transformers import SentenceTransformer
 
+BASE_DIR = Path(__file__).resolve().parent
 MODEL_NAME = "intfloat/multilingual-e5-base"
 COLLECTION = "egyptian_laws"
 
-DATA_PATH = Path("data/processed/bm25/bm25_corpus.jsonl")
-BM25_PATH = Path("data/processed/bm25/bm25_index.pkl")
+DATA_PATH = BASE_DIR / "data/processed/bm25/bm25_corpus.jsonl"
+BM25_PATH = BASE_DIR / "data/processed/bm25/bm25_index.pkl"
+QDRANT_PATH = BASE_DIR / "data/qdrant"
+
+CANDIDATES = 30
+
+# Dense cosine similarity of the best hit below which the pipeline abstains
+# instead of generating. Chosen in evaluate_abstention.py on the tuning
+# questions plus a fixed out-of-scope set; at 0.82 that sweep answers 88% of the
+# tuning questions and abstains on 87.5% of the out-of-scope ones.
+ABSTENTION_THRESHOLD = 0.82
+
+_records = None
+_bm25 = None
+_model = None
+_client = None
+
 
 def tokenize(text):
     text = re.sub(r"[\u064B-\u065F\u0670ـ]", "", text)
@@ -17,17 +46,33 @@ def tokenize(text):
     text = re.sub(r"[^\w\s]", " ", text)
     return text.split()
 
-records = [
-    json.loads(line)
-    for line in DATA_PATH.open(encoding="utf-8")
-    if line.strip()
-]
 
-with BM25_PATH.open("rb") as f:
-    bm25 = pickle.load(f)
+def _load_index():
+    global _records, _bm25
+    if _records is None:
+        _records = [
+            json.loads(line)
+            for line in DATA_PATH.open(encoding="utf-8")
+            if line.strip()
+        ]
+        with BM25_PATH.open("rb") as f:
+            _bm25 = pickle.load(f)
+    return _records, _bm25
 
-model = SentenceTransformer(MODEL_NAME)
-client = QdrantClient(path="data/qdrant")
+
+def get_model():
+    global _model
+    if _model is None:
+        _model = SentenceTransformer(MODEL_NAME)
+    return _model
+
+
+def get_client():
+    global _client
+    if _client is None:
+        _client = QdrantClient(path=str(QDRANT_PATH))
+    return _client
+
 
 def route_query(query):
     q = tokenize(query)
@@ -52,6 +97,7 @@ def route_query(query):
 
     return None
 
+
 def rrf(rankings, k=60):
     scores = {}
 
@@ -61,30 +107,36 @@ def rrf(rankings, k=60):
 
     return sorted(scores, key=scores.get, reverse=True)
 
-def hybrid_search(query, top_k=10):
-    query_tokens = tokenize(query)
-    bm25_scores = bm25.get_scores(query_tokens)
 
-    bm25_ranking = sorted(
-        range(len(bm25_scores)),
-        key=lambda i: bm25_scores[i],
-        reverse=True
-    )[:30]
+def bm25_ranking(query, limit=CANDIDATES):
+    records, bm25 = _load_index()
+    scores = bm25.get_scores(tokenize(query))
+    return sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:limit]
 
-    query_vector = model.encode(
+
+def dense_points(query, limit=CANDIDATES):
+    vector = get_model().encode(
         ["query: " + query],
-        normalize_embeddings=True
+        normalize_embeddings=True,
     )[0].tolist()
-
-    dense = client.query_points(
+    return get_client().query_points(
         collection_name=COLLECTION,
-        query=query_vector,
-        limit=30
+        query=vector,
+        limit=limit,
     ).points
 
-    dense_ranking = [int(x.id) for x in dense]
-    ranked = rrf([dense_ranking, bm25_ranking])
 
+def dense_ranking(query, limit=CANDIDATES):
+    return [int(point.id) for point in dense_points(query, limit)]
+
+
+def retrieval_confidence(query):
+    """Cosine similarity of the single best dense hit."""
+    points = dense_points(query, limit=1)
+    return float(points[0].score) if points else 0.0
+
+
+def _apply_router(query, ranked, records):
     route = route_query(query)
 
     if route in ["law_001_005", "law_001_004", "law_001_003", "law_001_017"]:
@@ -113,20 +165,59 @@ def hybrid_search(query, top_k=10):
         others = [i for i in ranked if i not in preferred]
         ranked = preferred + others
 
+    return ranked
+
+
+def search(query, top_k=10, mode="hybrid", use_router=True, use_reranker=False):
+    """Return [(chunk, corpus_index)].
+
+    mode: "bm25", "dense" or "hybrid" (RRF of both).
+    use_router: apply the keyword router on top of the ranking.
+    use_reranker: rescore the fused candidates with the cross-encoder.
+    """
+    records, _ = _load_index()
+
+    if mode == "bm25":
+        ranked = bm25_ranking(query)
+    elif mode == "dense":
+        ranked = dense_ranking(query)
+    elif mode == "hybrid":
+        ranked = rrf([dense_ranking(query), bm25_ranking(query)])
+    else:
+        raise ValueError(f"unknown mode: {mode}")
+
+    if use_router:
+        ranked = _apply_router(query, ranked, records)
+
+    if use_reranker:
+        from reranker import rerank
+
+        candidates = [records[i] for i in ranked]
+        reranked = rerank(query, candidates, top_k=top_k)
+        by_id = {item["chunk_id"]: i for i, item in enumerate(records)}
+        return [(item, by_id[item["chunk_id"]]) for item in reranked]
+
     return [(records[i], i) for i in ranked[:top_k]]
+
+
+def hybrid_search(query, top_k=10, use_router=True, use_reranker=False):
+    return search(
+        query,
+        top_k=top_k,
+        mode="hybrid",
+        use_router=use_router,
+        use_reranker=use_reranker,
+    )
+
 
 if __name__ == "__main__":
     query = input("اكتب سؤالك القانوني: ").strip()
 
     if query:
-        results = hybrid_search(query)
-
-        for rank, (item, _) in enumerate(results, 1):
+        for rank, (item, _) in enumerate(hybrid_search(query), 1):
             print("\n" + "=" * 65)
             print(f"Rank: {rank} | {item.get('chunk_id')}")
             print(f"Type: {item.get('document_type')}")
             print(f"Article: {item.get('article_heading', 'N/A')}")
             print("-" * 65)
             print(item["text"][:1200])
-
-    client.close()

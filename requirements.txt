@@ -1,7 +1,10 @@
+# Verified on Python 3.10.12: pip install -r requirements.txt into a fresh venv,
+# then the full pipeline (run_all.py) ran end to end. Requires Python >= 3.10.
+# sentence-transformers pulls torch; install the CPU wheel first if you do not
+# have a GPU: pip install --index-url https://download.pytorch.org/whl/cpu torch
 sentence-transformers==6.3.0
 qdrant-client==1.20.0
 rank-bm25==0.2.2
 openai==3.66.0
 python-dotenv==1.2.4
-PyMuPDF==2.2
-Pillow==13.0.0
+PyMuPDF==1.28.2

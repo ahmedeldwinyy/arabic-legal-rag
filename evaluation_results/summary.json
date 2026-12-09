@@ -1,17 +1,91 @@
 {
   "project": "Arabic Legal RAG - Egyptian VAT Law",
+  "corpus": {
+    "law": "Law No. 67 of 2016 on Value Added Tax (Egypt)",
+    "published": "Official Gazette, issue 35 bis (c), 7 September 2016",
+    "chunks": 252,
+    "law_version_note": "The corpus is the 2016 text only. Amendments after 2016 are not in the index and the chunks carry no effective dates."
+  },
   "evaluation": {
-    "retrieval": {
+    "retrieval_tuning": {
       "total_questions": 25,
       "mean_recall_at_5": 1.0,
-      "mrr": 0.9066666666666667
+      "mrr": 0.9066666666666667,
+      "note": "full pipeline, including the keyword router"
+    },
+    "ablation": {
+      "tuning": {
+        "bm25": {
+          "recall_at_5": 0.72,
+          "mrr": 0.56,
+          "missed": 7
+        },
+        "dense": {
+          "recall_at_5": 0.8,
+          "mrr": 0.7233,
+          "missed": 5
+        },
+        "hybrid": {
+          "recall_at_5": 0.84,
+          "mrr": 0.6813,
+          "missed": 4
+        },
+        "hybrid+router": {
+          "recall_at_5": 1.0,
+          "mrr": 0.9067,
+          "missed": 0
+        },
+        "bm25+router": {
+          "recall_at_5": 0.92,
+          "mrr": 0.76,
+          "missed": 2
+        }
+      },
+      "heldout": {
+        "bm25": {
+          "recall_at_5": 1.0,
+          "mrr": 0.95,
+          "missed": 0
+        },
+        "dense": {
+          "recall_at_5": 1.0,
+          "mrr": 0.928,
+          "missed": 0
+        },
+        "hybrid": {
+          "recall_at_5": 1.0,
+          "mrr": 0.94,
+          "missed": 0
+        },
+        "hybrid+router": {
+          "recall_at_5": 1.0,
+          "mrr": 0.8533,
+          "missed": 0
+        },
+        "bm25+router": {
+          "recall_at_5": 1.0,
+          "mrr": 0.85,
+          "missed": 0
+        }
+      }
+    },
+    "abstention": {
+      "threshold": 0.82,
+      "method": "cosine similarity of the best dense (multilingual-e5) hit",
+      "at_chosen_threshold": {
+        "tuning_answered_rate": 0.88,
+        "out_of_scope_abstained_rate": 0.875,
+        "heldout_answered_rate": 1.0
+      }
     },
     "faithfulness": {
       "total_tests": 3,
       "passed": 3,
       "failed": 0,
       "rate": 1.0,
-      "method": "LLM-as-a-Judge"
+      "generator_model": "openai/gpt-oss-20b",
+      "judge_model": "openai/gpt-oss-20b",
+      "method": "self-judged: the generator graded its own answers, n=3. Kept as the original artifact; evaluate_faithfulness.py now requires a separate judge model and 50 items, and was not run here because no Groq API key is available."
     },
     "generation": {
       "total_tests": 5,
@@ -30,9 +104,11 @@
     }
   },
   "limitations": [
-    "Evaluation results are based on a limited test set.",
-    "Faithfulness is evaluated using an LLM judge and requires human review.",
-    "Abstention detection uses keyword matching.",
-    "Retrieval metrics depend on the expected relevant chunks in the evaluation dataset."
+    "Retrieval questions are written by the author, not by lawyers.",
+    "The held-out set saturates recall@5 at 1.0 for every configuration, so it separates configurations only by MRR.",
+    "Faithfulness has not been re-measured with a separate judge model.",
+    "Abstention is a single dense-score threshold; the in-scope and out-of-scope confidence ranges overlap, so it is not a clean split.",
+    "No human relevance judgements, no latency or cost measurement.",
+    "The corpus is the 2016 text only: no amendments, no effective dates."
   ]
 }

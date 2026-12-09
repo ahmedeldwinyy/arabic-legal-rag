@@ -1,0 +1,518 @@
+{
+  "method": "cosine similarity of the best dense (multilingual-e5) hit",
+  "chosen_threshold": 0.82,
+  "chosen_on": "tuning questions + out-of-scope questions",
+  "at_chosen_threshold": {
+    "tuning_answered_rate": 0.88,
+    "out_of_scope_abstained_rate": 0.875,
+    "heldout_answered_rate": 1.0
+  },
+  "confidence_spread": {
+    "tuning": {
+      "n": 25,
+      "min": 0.811889089562214,
+      "median": 0.8407511874720842,
+      "max": 0.8840165709162284
+    },
+    "heldout": {
+      "n": 25,
+      "min": 0.8298530859321231,
+      "median": 0.8600727824817149,
+      "max": 0.8967310831639927
+    },
+    "out_of_scope": {
+      "n": 8,
+      "min": 0.7408436635614579,
+      "median": 0.8002082750247139,
+      "max": 0.8448577060524376
+    }
+  },
+  "sweep": [
+    {
+      "threshold": 0.55,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.56,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.57,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.58,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.59,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.6,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.61,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.62,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.63,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.64,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.65,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.66,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.67,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.68,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.69,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.7,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.71,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.72,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.73,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.74,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.75,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.125,
+      "balanced_accuracy": 0.5625
+    },
+    {
+      "threshold": 0.76,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.125,
+      "balanced_accuracy": 0.5625
+    },
+    {
+      "threshold": 0.77,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.125,
+      "balanced_accuracy": 0.5625
+    },
+    {
+      "threshold": 0.78,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.125,
+      "balanced_accuracy": 0.5625
+    },
+    {
+      "threshold": 0.79,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.25,
+      "balanced_accuracy": 0.625
+    },
+    {
+      "threshold": 0.8,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.5,
+      "balanced_accuracy": 0.75
+    },
+    {
+      "threshold": 0.81,
+      "tuning_answered_rate": 1.0,
+      "out_of_scope_abstained_rate": 0.75,
+      "balanced_accuracy": 0.875
+    },
+    {
+      "threshold": 0.82,
+      "tuning_answered_rate": 0.88,
+      "out_of_scope_abstained_rate": 0.875,
+      "balanced_accuracy": 0.8775
+    },
+    {
+      "threshold": 0.83,
+      "tuning_answered_rate": 0.72,
+      "out_of_scope_abstained_rate": 0.875,
+      "balanced_accuracy": 0.7975
+    },
+    {
+      "threshold": 0.84,
+      "tuning_answered_rate": 0.52,
+      "out_of_scope_abstained_rate": 0.875,
+      "balanced_accuracy": 0.6975
+    },
+    {
+      "threshold": 0.85,
+      "tuning_answered_rate": 0.32,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.66
+    },
+    {
+      "threshold": 0.86,
+      "tuning_answered_rate": 0.2,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.6
+    },
+    {
+      "threshold": 0.87,
+      "tuning_answered_rate": 0.04,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.52
+    },
+    {
+      "threshold": 0.88,
+      "tuning_answered_rate": 0.04,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.52
+    },
+    {
+      "threshold": 0.89,
+      "tuning_answered_rate": 0.0,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.9,
+      "tuning_answered_rate": 0.0,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.91,
+      "tuning_answered_rate": 0.0,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.92,
+      "tuning_answered_rate": 0.0,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.93,
+      "tuning_answered_rate": 0.0,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.94,
+      "tuning_answered_rate": 0.0,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.95,
+      "tuning_answered_rate": 0.0,
+      "out_of_scope_abstained_rate": 1.0,
+      "balanced_accuracy": 0.5
+    }
+  ],
+  "questions": {
+    "tuning": [
+      {
+        "query": "ما المقصود بالمكلف وفقًا للمادة الأولى؟",
+        "confidence": 0.8459191724957124
+      },
+      {
+        "query": "من هو الشخص المرتبط وفقًا لقانون ضريبة القيمة المضافة؟",
+        "confidence": 0.8539142959028232
+      },
+      {
+        "query": "ما الخدمات المعفاة المتعلقة بوكالات الأنباء؟",
+        "confidence": 0.8190003989362482
+      },
+      {
+        "query": "ما المنتجات الواردة تحت بند منتجات النفط في جدول ضريبة الجدول؟",
+        "confidence": 0.8436681125238276
+      },
+      {
+        "query": "ما القانون الذي ألغته المادة الثانية من قانون ضريبة القيمة المضافة؟",
+        "confidence": 0.8394817806068262
+      },
+      {
+        "query": "من هو وزير المالية وفقًا للمادة الأولى؟",
+        "confidence": 0.8584213219332653
+      },
+      {
+        "query": "ما المقصود برئيس المصلحة في القانون؟",
+        "confidence": 0.82395005399258
+      },
+      {
+        "query": "ما تعريف المصلحة وفقًا للقانون؟",
+        "confidence": 0.8291251988576108
+      },
+      {
+        "query": "ما المقصود بالشخص المرتبط؟",
+        "confidence": 0.811889089562214
+      },
+      {
+        "query": "ما تعريف بيع السلعة في القانون؟",
+        "confidence": 0.8671392634877816
+      },
+      {
+        "query": "ما المقصود بالخدمة في قانون القيمة المضافة؟",
+        "confidence": 0.8422158746680593
+      },
+      {
+        "query": "ما تعريف الضريبة الإضافية؟",
+        "confidence": 0.8682395210610974
+      },
+      {
+        "query": "ما المقصود بالمنشأة الدائمة؟",
+        "confidence": 0.8540373069391061
+      },
+      {
+        "query": "ما المقصود بالضريبة على القيمة المضافة؟",
+        "confidence": 0.8646025579446451
+      },
+      {
+        "query": "ما حكم إلغاء قانون الضريبة العامة على المبيعات؟",
+        "confidence": 0.8643787590400711
+      },
+      {
+        "query": "ما مصير عبارة المصلحة الضرائب على المبيعات في القوانين والقرارات السابقة؟",
+        "confidence": 0.8840165709162284
+      },
+      {
+        "query": "ما حكم استمرار المسجل في ظل القانون الجديد برقم تسجيله؟",
+        "confidence": 0.8351461995519665
+      },
+      {
+        "query": "ما المنتجات التي يشملها بند التبغ في جدول الضريبة؟",
+        "confidence": 0.8483626270475834
+      },
+      {
+        "query": "ما أنواع الزيوت النباتية الواردة في جدول الضريبة؟",
+        "confidence": 0.8407511874720842
+      },
+      {
+        "query": "ما المنتجات المصنعة من الدقيق والحلوى الخاضعة لضريبة الجدول؟",
+        "confidence": 0.8306255143852528
+      },
+      {
+        "query": "هل البيض المبستر معفى من ضريبة القيمة المضافة؟",
+        "confidence": 0.8231392486251619
+      },
+      {
+        "query": "ما حكم إعفاء الشاي والسكر والبن؟",
+        "confidence": 0.8317888711810617
+      },
+      {
+        "query": "هل الخبز بجميع أنواعه معفى من الضريبة؟",
+        "confidence": 0.82456599510382
+      },
+      {
+        "query": "ما حكم إعفاء خدمات وكالات الأنباء؟",
+        "confidence": 0.8131463513200945
+      },
+      {
+        "query": "ما الخدمات الإعلانية الواردة في قائمة الإعفاءات؟",
+        "confidence": 0.8355097838583504
+      }
+    ],
+    "heldout": [
+      {
+        "query": "ما عقوبة التأخر في تقديم الإقرار وأداء الضريبة عن المدة المحددة؟",
+        "confidence": 0.8597307418730367
+      },
+      {
+        "query": "خلال كم يوم يمكن الطعن في قرار لجنة الطعن أمام المحكمة المختصة؟",
+        "confidence": 0.8570011423878489
+      },
+      {
+        "query": "ما حكم إسقاط الديون المستحقة على المسجل إذا غادر البلاد ولم يترك أموالاً؟",
+        "confidence": 0.8443444976029422
+      },
+      {
+        "query": "ما حكم المعاملات التي يكون الغرض الرئيسي منها تجنب الالتزام بالضريبة؟",
+        "confidence": 0.8674124872929516
+      },
+      {
+        "query": "كيف تحدد قيمة السلعة في حالة البيع بالمقايضة؟",
+        "confidence": 0.8552685638099262
+      },
+      {
+        "query": "كيف تقدر قيمة السلع المستوردة من المناطق والمدن الحرة؟",
+        "confidence": 0.8547983708231818
+      },
+      {
+        "query": "ما التزام المسجل بشأن إصدار الفاتورة عند بيع سلعة خاضعة للضريبة؟",
+        "confidence": 0.8843719901009977
+      },
+      {
+        "query": "هل يجوز للشخص الذي لم يبلغ حد التسجيل أن يتقدم لتسجيله اختيارياً؟",
+        "confidence": 0.8793399139085921
+      },
+      {
+        "query": "ما حكم إعفاء المهمات التي ترد من الخارج دون قيمة؟",
+        "confidence": 0.8470119152554942
+      },
+      {
+        "query": "ما الذي يعفى من الضريبة لصالح أعضاء السلك الدبلوماسي والقنصلي الأجانب؟",
+        "confidence": 0.8298530859321231
+      },
+      {
+        "query": "ما حكم الرصيد الدائن الذي مر عليه أكثر من ست فترات ضريبية متتالية؟",
+        "confidence": 0.8833690826683003
+      },
+      {
+        "query": "ما حكم التصرف في الأشياء التي أعفيت من الضريبة في غير الغرض الذي أعفيت من أجله؟",
+        "confidence": 0.871997061542818
+      },
+      {
+        "query": "من يكون مسئولاً في حالة وقوع فعل من أفعال التهرب من أحد الأشخاص الاعتبارية؟",
+        "confidence": 0.8624226418925713
+      },
+      {
+        "query": "ما عقوبة الوقف عن ممارسة المهنة المنصوص عليها في القانون؟",
+        "confidence": 0.8432775891308204
+      },
+      {
+        "query": "متى يجوز رفع الدعوى الجنائية في جرائم التهرب؟",
+        "confidence": 0.8585871083336296
+      },
+      {
+        "query": "ما حكم عدم سداد الضريبة خلال ستين يوماً من انتهاء المواعيد المحددة؟",
+        "confidence": 0.8759785938256027
+      },
+      {
+        "query": "ما سعر الضريبة على الآلات والمعدات المستخدمة في إنتاج سلعة أو أداء خدمة؟",
+        "confidence": 0.8716574463326373
+      },
+      {
+        "query": "ما التزام الشخص غير المقيم وغير المسجل الذي يبيع سلعة أو يؤدي خدمة خاضعة للضريبة؟",
+        "confidence": 0.8967310831639927
+      },
+      {
+        "query": "ما حكم عدم إخطار المصلحة بالتغييرات التي تحدث على بيانات التسجيل؟",
+        "confidence": 0.8600727824817149
+      },
+      {
+        "query": "ما حكم بيع السلعة أو أداء الخدمة دون الإقرار عنها؟",
+        "confidence": 0.8548807000071431
+      },
+      {
+        "query": "من يختص بالفصل في المنازعات بين المسجلين والمصلحة؟",
+        "confidence": 0.845280694968485
+      },
+      {
+        "query": "خلال أي مدة يصدر وزير المالية اللائحة التنفيذية للقانون؟",
+        "confidence": 0.8950550743815096
+      },
+      {
+        "query": "هل تعفى الهبات والتبرعات والهدايا المقدمة للجهاز الإداري للدولة؟",
+        "confidence": 0.8536471004829433
+      },
+      {
+        "query": "ما حكم الأشياء التي سداد الضريبة عليها وصدرت للخارج ثم أعيد استيرادها بذاتها؟",
+        "confidence": 0.8678702485898545
+      },
+      {
+        "query": "ما حكم تقديم مستندات أو سجلات مزورة للتخلص من سداد الضريبة؟",
+        "confidence": 0.8712234636938344
+      }
+    ],
+    "out_of_scope": [
+      {
+        "query": "ما شروط الحصول على رخصة قيادة في مصر؟",
+        "confidence": 0.8002082750247139
+      },
+      {
+        "query": "ما هي عقوبة السرقة في قانون العقوبات المصري؟",
+        "confidence": 0.8448577060524376
+      },
+      {
+        "query": "كيف أحصل على تأشيرة شنغن للسفر إلى أوروبا؟",
+        "confidence": 0.7910611231204782
+      },
+      {
+        "query": "ما نسبة الفائدة على شهادات الادخار في البنوك المصرية؟",
+        "confidence": 0.7886169192082861
+      },
+      {
+        "query": "ما مواعيد عمل السجل المدني في رمضان؟",
+        "confidence": 0.801460499262499
+      },
+      {
+        "query": "من هو مؤلف كتاب الأيام؟",
+        "confidence": 0.7408436635614579
+      },
+      {
+        "query": "ما إجراءات تأسيس شركة ذات مسؤولية محدودة؟",
+        "confidence": 0.816494255309402
+      },
+      {
+        "query": "ما أحكام قانون الإيجار القديم في مصر؟",
+        "confidence": 0.7978835830148034
+      }
+    ]
+  }
+}
