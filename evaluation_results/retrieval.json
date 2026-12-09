@@ -1,0 +1,459 @@
+{
+  "summary": {
+    "total_questions": 25,
+    "mean_recall_at_5": 1.0,
+    "mrr": 0.9066666666666667
+  },
+  "results": [
+    {
+      "question": "ما المقصود بالمكلف وفقًا للمادة الأولى؟",
+      "expected": [
+        "law_001_005"
+      ],
+      "retrieved": [
+        "law_001_005",
+        "release_001",
+        "law_010_002",
+        "law_001_006",
+        "law_039_001"
+      ],
+      "hits": [
+        "law_001_005"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "من هو الشخص المرتبط وفقًا لقانون ضريبة القيمة المضافة؟",
+      "expected": [
+        "law_001_007"
+      ],
+      "retrieved": [
+        "law_001_007",
+        "law_001_012",
+        "law_017_001",
+        "law_001_010",
+        "release_001"
+      ],
+      "hits": [
+        "law_001_007"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما الخدمات المعفاة المتعلقة بوكالات الأنباء؟",
+      "expected": [
+        "exemption_048"
+      ],
+      "retrieved": [
+        "exemption_048",
+        "exemption_043",
+        "exemption_057",
+        "exemption_042",
+        "exemption_045"
+      ],
+      "hits": [
+        "exemption_048"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما المنتجات الواردة تحت بند منتجات النفط في جدول ضريبة الجدول؟",
+      "expected": [
+        "schedule_002"
+      ],
+      "retrieved": [
+        "schedule_002",
+        "schedule_001",
+        "schedule_013",
+        "schedule_014",
+        "law_001_015"
+      ],
+      "hits": [
+        "schedule_002"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما القانون الذي ألغته المادة الثانية من قانون ضريبة القيمة المضافة؟",
+      "expected": [
+        "release_002"
+      ],
+      "retrieved": [
+        "release_001",
+        "release_002",
+        "law_001_012",
+        "law_022_003",
+        "release_006"
+      ],
+      "hits": [
+        "release_002"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "من هو وزير المالية وفقًا للمادة الأولى؟",
+      "expected": [
+        "law_001_002"
+      ],
+      "retrieved": [
+        "law_001_002",
+        "law_035_001",
+        "release_009",
+        "law_001_023",
+        "law_001_020"
+      ],
+      "hits": [
+        "law_001_002"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما المقصود برئيس المصلحة في القانون؟",
+      "expected": [
+        "law_001_003"
+      ],
+      "retrieved": [
+        "law_001_003",
+        "law_035_001",
+        "law_063_001",
+        "law_001_006",
+        "law_018_001"
+      ],
+      "hits": [
+        "law_001_003"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما تعريف المصلحة وفقًا للقانون؟",
+      "expected": [
+        "law_001_004"
+      ],
+      "retrieved": [
+        "law_001_004",
+        "law_035_001",
+        "law_063_001",
+        "release_003",
+        "law_001_006"
+      ],
+      "hits": [
+        "law_001_004"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما المقصود بالشخص المرتبط؟",
+      "expected": [
+        "law_001_007"
+      ],
+      "retrieved": [
+        "law_001_007",
+        "law_023_002",
+        "law_035_001",
+        "schedule_013",
+        "law_010_002"
+      ],
+      "hits": [
+        "law_001_007"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما تعريف بيع السلعة في القانون؟",
+      "expected": [
+        "law_001_019"
+      ],
+      "retrieved": [
+        "law_001_019",
+        "law_068_003",
+        "law_001_025",
+        "law_001_016",
+        "law_005_001"
+      ],
+      "hits": [
+        "law_001_019"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما المقصود بالخدمة في قانون القيمة المضافة؟",
+      "expected": [
+        "law_001_017"
+      ],
+      "retrieved": [
+        "law_001_017",
+        "release_001",
+        "exemption_044",
+        "law_001_012",
+        "law_010_002"
+      ],
+      "hits": [
+        "law_001_017"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما تعريف الضريبة الإضافية؟",
+      "expected": [
+        "law_001_013"
+      ],
+      "retrieved": [
+        "law_001_013",
+        "law_031_001",
+        "law_051_001",
+        "law_007_001",
+        "release_007"
+      ],
+      "hits": [
+        "law_001_013"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما المقصود بالمنشأة الدائمة؟",
+      "expected": [
+        "law_001_011"
+      ],
+      "retrieved": [
+        "law_001_011",
+        "release_005",
+        "schedule_025",
+        "law_033_001",
+        "release_007"
+      ],
+      "hits": [
+        "law_001_011"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما المقصود بالضريبة على القيمة المضافة؟",
+      "expected": [
+        "law_001_012"
+      ],
+      "retrieved": [
+        "law_001_012",
+        "release_001",
+        "law_010_008",
+        "law_010_002",
+        "law_039_001"
+      ],
+      "hits": [
+        "law_001_012"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما حكم إلغاء قانون الضريبة العامة على المبيعات؟",
+      "expected": [
+        "release_002"
+      ],
+      "retrieved": [
+        "release_002",
+        "release_006",
+        "law_022_003",
+        "release_004",
+        "release_003"
+      ],
+      "hits": [
+        "release_002"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما مصير عبارة المصلحة الضرائب على المبيعات في القوانين والقرارات السابقة؟",
+      "expected": [
+        "release_003"
+      ],
+      "retrieved": [
+        "law_001_004",
+        "release_003",
+        "release_002",
+        "release_006",
+        "law_009_001"
+      ],
+      "hits": [
+        "release_003"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "ما حكم استمرار المسجل في ظل القانون الجديد برقم تسجيله؟",
+      "expected": [
+        "release_004"
+      ],
+      "retrieved": [
+        "release_005",
+        "release_007",
+        "release_004",
+        "law_001_006",
+        "law_022_001"
+      ],
+      "hits": [
+        "release_004"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "question": "ما المنتجات التي يشملها بند التبغ في جدول الضريبة؟",
+      "expected": [
+        "schedule_001"
+      ],
+      "retrieved": [
+        "schedule_001",
+        "schedule_014",
+        "schedule_016",
+        "schedule_013",
+        "schedule_002"
+      ],
+      "hits": [
+        "schedule_001"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما أنواع الزيوت النباتية الواردة في جدول الضريبة؟",
+      "expected": [
+        "schedule_003"
+      ],
+      "retrieved": [
+        "schedule_014",
+        "schedule_013",
+        "schedule_003",
+        "schedule_002",
+        "schedule_004"
+      ],
+      "hits": [
+        "schedule_003"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "question": "ما المنتجات المصنعة من الدقيق والحلوى الخاضعة لضريبة الجدول؟",
+      "expected": [
+        "schedule_005"
+      ],
+      "retrieved": [
+        "schedule_005",
+        "schedule_013",
+        "schedule_006",
+        "schedule_001",
+        "law_040_001"
+      ],
+      "hits": [
+        "schedule_005"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "هل البيض المبستر معفى من ضريبة القيمة المضافة؟",
+      "expected": [
+        "exemption_003"
+      ],
+      "retrieved": [
+        "exemption_003",
+        "law_001_012",
+        "exemption_044",
+        "law_010_008",
+        "law_001_013"
+      ],
+      "hits": [
+        "exemption_003"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما حكم إعفاء الشاي والسكر والبن؟",
+      "expected": [
+        "exemption_004"
+      ],
+      "retrieved": [
+        "exemption_004",
+        "law_027_001",
+        "law_029_001",
+        "law_023_003",
+        "law_022_003"
+      ],
+      "hits": [
+        "exemption_004"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "هل الخبز بجميع أنواعه معفى من الضريبة؟",
+      "expected": [
+        "exemption_006"
+      ],
+      "retrieved": [
+        "exemption_006",
+        "schedule_005",
+        "law_044_001",
+        "law_027_001",
+        "law_022_001"
+      ],
+      "hits": [
+        "exemption_006"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما حكم إعفاء خدمات وكالات الأنباء؟",
+      "expected": [
+        "exemption_048"
+      ],
+      "retrieved": [
+        "exemption_048",
+        "law_025_001",
+        "law_027_001",
+        "law_029_001",
+        "law_069_001"
+      ],
+      "hits": [
+        "exemption_048"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "ما الخدمات الإعلانية الواردة في قائمة الإعفاءات؟",
+      "expected": [
+        "exemption_057"
+      ],
+      "retrieved": [
+        "exemption_057",
+        "exemption_044",
+        "exemption_031",
+        "exemption_030",
+        "exemption_039"
+      ],
+      "hits": [
+        "exemption_057"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  ]
+}

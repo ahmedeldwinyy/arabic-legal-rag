@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Local database
+data/qdrant/
+
+# Generated data
+data/processed/embeddings/
+data/processed/bm25/
+
+# Temporary files
+*.log
+
+# Intermediate and test data
+data/processed/segmented_backup/
+data/processed/segmented/law_chunks_before_definitions.jsonl
+data/txt/test_page.txt
+data/txt/*_ocr.txt
